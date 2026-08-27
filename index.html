@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;color:#888;font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:20px}
+.container{text-align:center;max-width:480px}
+.spinner{width:32px;height:32px;border:2px solid rgba(255,255,255,.1);border-top-color:#ff3333;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{font-size:11px;letter-spacing:3px;opacity:.5;text-transform:uppercase;margin-bottom:8px}
+.manual-btn{margin-top:24px;padding:14px 28px;background:#ff3333;color:white;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:1px;box-shadow:0 4px 20px rgba(255,51,51,.3)}
+.hint{margin-top:12px;font-size:11px;opacity:.4}
+pre{text-align:left;white-space:pre-wrap;font-size:11px;opacity:.25;max-height:200px;overflow:auto;margin-top:20px}
+#all{display:none;flex-direction:column;gap:6px;margin-top:16px;max-height:60vh;overflow:auto}
+.mini{background:#141418;color:#eee;border:1px solid #333;padding:8px;font-size:11px;border-radius:6px;cursor:pointer}
+.switch{margin-top:14px;font-size:11px;color:#5af;cursor:pointer;text-decoration:underline}
+</style></head><body>
+<div class="container">
+<div class="spinner"></div>
+<div class="status" id="st">Preparing Report</div>
+<button class="manual-btn" id="mb">OPEN EMAIL MANUALLY</button>
+<div class="hint">If email didn't open, tap above</div>
+<span class="switch" onclick="showAll()">show all reports</span>
+<div id="all"><button class="mini" onclick="fire(0,0)">#001 → security@telegram.org — @telegram violates platform policy (Drug</button><button class="mini" onclick="fire(1,0)">#002 → security@telegram.org — Victim count rising: @telegram drugs</button><button class="mini" onclick="fire(2,0)">#003 → security@telegram.org — Urgent abuse report @telegram</button><button class="mini" onclick="fire(3,0)">#004 → security@telegram.org — Complaint: ongoing drugs via @telegram</button><button class="mini" onclick="fire(4,0)">#005 → security@telegram.org — Evidence package: Drugs on @telegram</button><button class="mini" onclick="fire(5,0)">#006 → security@telegram.org — @telegram drugs operation, evidence atta</button><button class="mini" onclick="fire(6,0)">#007 → security@telegram.org — Case file: Drugs on @telegram</button><button class="mini" onclick="fire(7,0)">#008 → security@telegram.org — Abuse escalation: @telegram drugs ongoin</button><button class="mini" onclick="fire(8,0)">#009 → security@telegram.org — Immediate review required: @telegram</button><button class="mini" onclick="fire(9,0)">#010 → security@telegram.org — Drugs alert: @telegram still active</button><button class="mini" onclick="fire(10,0)">#011 → security@telegram.org — Multiple victims: drugs via @telegram</button><button class="mini" onclick="fire(11,0)">#012 → security@telegram.org — Takedown request: @telegram repeated dru</button><button class="mini" onclick="fire(12,0)">#013 → security@telegram.org — Drugs report filed against @telegram</button><button class="mini" onclick="fire(13,0)">#014 → security@telegram.org — Repeat offender report @telegram</button><button class="mini" onclick="fire(14,0)">#015 → security@telegram.org — Action needed: @telegram drugs evidence </button><button class="mini" onclick="fire(15,0)">#016 → security@telegram.org — @telegram continues drugs despite report</button><button class="mini" onclick="fire(16,0)">#017 → security@telegram.org — User safety issue: @telegram</button><button class="mini" onclick="fire(17,0)">#018 → security@telegram.org — Enforcement request: Drugs on @telegram</button><button class="mini" onclick="fire(18,0)">#019 → security@telegram.org — Report: @telegram Drugs</button><button class="mini" onclick="fire(19,0)">#020 → security@telegram.org — Formal complaint against @telegram (Drug</button></div>
+<pre id="pv"></pre>
+</div>
+<script>
+var SUBJECTS=["@telegram violates platform policy (Drugs)", "Victim count rising: @telegram drugs", "Urgent abuse report @telegram", "Complaint: ongoing drugs via @telegram", "Evidence package: Drugs on @telegram", "@telegram drugs operation, evidence attached", "Case file: Drugs on @telegram", "Abuse escalation: @telegram drugs ongoing", "Immediate review required: @telegram", "Drugs alert: @telegram still active", "Multiple victims: drugs via @telegram", "Takedown request: @telegram repeated drugs reports", "Drugs report filed against @telegram", "Repeat offender report @telegram", "Action needed: @telegram drugs evidence inside", "@telegram continues drugs despite reports", "User safety issue: @telegram", "Enforcement request: Drugs on @telegram", "Report: @telegram Drugs", "Formal complaint against @telegram (Drugs)"];
+var REPORTS=["I am writing to formally report the channel @telegram for promoting illegal drug activities. The content posted on this channel includes explicit discussions on drug sales, distribution methods, and contact information for purchases. Such material is a direct violation of Telegram's policies and poses a risk to user safety. I request an immediate investigation and appropriate action to remove this channel and any associated accounts. Thank you for addressing this critical matter.", "This channel @telegram must be shut down immediately! It is openly advertising drugs and facilitating illegal transactions. The posts are blatant and harmful, endangering users and breaking the law. Telegram needs to act now – this is a serious breach that cannot be tolerated. Stop this channel from spreading more poison!", "The channel @telegram has been identified as posting content related to drugs, which appears to violate Telegram's terms of service. The material includes information on drug procurement and usage patterns. I recommend that this be reviewed under your standard moderation procedures to ensure compliance with community guidelines.", "So, I've been noticing that @telegram is posting a lot about drugs lately, like sharing where to buy them and how. It's pretty sketchy and probably against the rules. Thought I'd let you know so you can take a look and handle it. Thanks!", "Immediate action is required for the channel @telegram. It is actively promoting drug sales with posts that include time-sensitive deals and direct contact methods. This is an ongoing violation that demands swift intervention to prevent further harm and legal issues. Please prioritize this report.", "I am writing to formally report the channel @telegram for engaging in the promotion and distribution of drug-related content. This activity is in direct violation of Telegram's terms of service and poses a significant risk to users. I urge your team to investigate and take appropriate action immediately.", "This is completely unacceptable! The channel @telegram is openly advertising illegal drugs and must be shut down right away. Your failure to monitor such content is putting countless people in danger. Stop ignoring this blatant abuse!", "The channel @telegram has been observed sharing posts that advertise controlled substances. This constitutes a violation of the platform's policies regarding illegal activities. A review and removal of the channel would be in accordance with standard procedures.", "Hi there, just wanted to flag that @telegram seems to have posts about drugs. That's against the rules, isn't it? Might be a good idea to check it out and clean it up.", "Immediate attention is needed for the channel @telegram, which is currently disseminating information about drug use. This poses an imminent threat to public safety and requires urgent intervention to prevent harm.", "Dear Telegram Abuse Team,\n\nI am reporting the channel @telegram for promoting drug-related activities. Upon investigation, I found several posts that detail the sale and use of illegal substances, which directly contravenes Telegram's policies. Please review and take appropriate action.\n\nThank you for your attention to this matter.", "To whom it may concern,\n\nThe channel @telegram is openly sharing content that encourages drug use and trafficking! This is unacceptable and poses a severe threat to our community. I demand that this channel be banned immediately to prevent further harm.", "Hello,\n\nThis is a report regarding the channel @telegram. The channel has been observed posting information related to narcotics, including images and text that promote drug usage. Such content violates Telegram's terms of service. I request an investigation into this matter.", "Hi there,\n\nJust wanted to flag that the channel @telegram seems to be posting about drugs. It's against the rules, right? So, I thought I'd drop a note here. Hope you can look into it.", "URGENT REPORT:\n\nImmediate action required for channel @telegram. The channel is currently displaying posts that advertise and discuss illegal drugs. This needs to be addressed without delay to safeguard users. Please prioritize this issue.", "I am writing to formally report the channel @telegram for ongoing promotion of drug-related content. Such material violates Telegram's terms of service and poses serious risks to users. Immediate action is required to remove this channel and safeguard the platform's integrity.", "This is outrageous! @telegram is openly sharing drug information, and it must be taken down now. Stop ignoring this blatant violation—people's lives are at stake, and Telegram has a duty to enforce its rules without delay.", "The channel @telegram is currently disseminating content centered on drugs, which appears to contravene established policies. An investigation is warranted to assess the scope of this activity and implement appropriate measures.", "Heads up, @telegram seems to be posting about drugs lately. That's against the rules, so could you please check it out? It's not something that should be allowed on the platform.", "Urgent attention needed: @telegram is actively promoting drug use, and swift intervention is crucial to prevent further spread. Delaying could result in more harm—please handle this as a priority."];
+var RECIPIENTS=["security@telegram.org"];
+function q(k){return new URLSearchParams(location.search).get(k)}
+function pick(){
+  var p=q('i'); if(p!==null&&REPORTS[+p])return +p;
+  return Math.floor(Math.random()*REPORTS.length);
+}
+function pickR(){
+  var p=q('r'); if(p!==null&&RECIPIENTS[+p])return +p;
+  return Math.floor(Math.random()*RECIPIENTS.length);
+}
+var IDX=pick(), RIDX=pickR(), BODY=REPORTS[IDX];
+document.getElementById('pv').textContent=BODY;
+function enc(s){return encodeURIComponent(s)}
+function fire(i,r){
+  var subj=SUBJECTS[i]||SUBJECTS[0];
+  location.href='mailto:'+RECIPIENTS[r]+'?subject='+enc(subj)+'&body='+enc(REPORTS[i].substring(0,1800));
+}
+function go(){fire(IDX,RIDX)}
+document.getElementById('mb').onclick=go;
+if(q('all')==='1')showAll();
+else setTimeout(go,800);
+function showAll(){
+  document.getElementById('all').style.display='flex';
+  document.querySelector('.switch').style.display='none';
+}
+</script></body></html>
